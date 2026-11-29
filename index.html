@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AJMVPS Hostel Management System - Ahmednagar Jilha Maratha Vidya Prasarak Samaj Student & Admin Portal">
+  <title>Hostel Management System</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand" onclick="navigateTo('home')" role="button" tabindex="0" title="Go to Home">
+        <img src="assets/logo.png" alt="Hostel Logo" class="brand-logo" width="60" height="60">
+        <div class="brand-text">
+          <span class="trust-name">Ahmednagar Jilha Maratha Vidya Prasarak Samaj</span>
+          <h1 class="portal-title">Hostel Management System</h1>
+          <span class="trust-motto">Residence • Discipline • Excellence</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="mainNav">
+        <button type="button" class="nav-btn active" data-nav="home" onclick="navigateTo('home')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </button>
+
+        <button type="button" class="nav-btn" data-nav="student-login" id="navStudentBtn" onclick="navigateTo('student-login')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Student Login
+        </button>
+
+        <button type="button" class="nav-btn" data-nav="admin-login" id="navAdminBtn" onclick="navigateTo('admin-login')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
+          Admin Login
+        </button>
+
+        <!-- Dynamic User Badge when logged in -->
+        <div class="user-session-badge hidden" id="userSessionBadge">
+          <div class="user-avatar-mini" id="navAvatar">U</div>
+          <div class="user-meta-mini">
+            <span class="user-name-mini" id="navUserName">User</span>
+            <span class="user-role-mini" id="navUserRole">Role</span>
+          </div>
+          <button type="button" class="btn-logout" onclick="logoutUser()" title="Logout">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notification Banner / Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper">
+
+    <!-- ================= VIEW 1: HOME / LANDING ================= -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-section container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulsing-dot"></span> Welcome to Hostel Management System
+          </div>
+          <h2 class="hero-heading">Smart, Transparent &amp; Disciplined <span class="accent-text">Hostel Living</span></h2>
+          <p class="hero-subtext">
+            Integrated student residency system for seamless room inquiries, attendance, digital complaints, gate pass approvals, and real-time warden monitoring.
+          </p>
+
+          <div class="portal-cta-grid">
+            <!-- Student Portal Card -->
+            <div class="portal-card student-card" onclick="navigateTo('student-login')">
+              <div class="card-icon-wrapper student-gradient">
+                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="card-badge">Student Access</div>
+              <h3>Student Resident Portal</h3>
+              <p>Login with your <strong>Room Number</strong> & ID to view roommate list, check fee dues, review mess menu, raise room maintenance complaints, and submit leave passes.</p>
+              <div class="card-action">
+                <span>Enter with Room No</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+
+            <!-- Admin Portal Card -->
+            <div class="portal-card admin-card" onclick="navigateTo('admin-login')">
+              <div class="card-icon-wrapper admin-gradient">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 12 14 22 4"/></svg>
+              </div>
+              <div class="card-badge admin-badge">Warden & Rector</div>
+              <h3>Warden / Admin Portal</h3>
+              <p>Secure login to <strong>Show All Data</strong>: Complete student directory, real-time room occupancy, pending complaints, leave approvals, fee records, and export reports.</p>
+              <div class="card-action">
+                <span>Admin Login & View All Data</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-card">
+            <img src="assets/logo.png" alt="Hostel Logo" class="emblem-showcase">
+            <div class="emblem-caption">
+              <h4>Hostel Management System</h4>
+              <p>Empowering Students through Quality Education &amp; Disciplined Residency</p>
+            </div>
+            <div class="live-stats-strip">
+              <div class="stat-item">
+                <span class="stat-number" id="homeTotalStudents">48</span>
+                <span class="stat-label">Residents</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="homeTotalRooms">24</span>
+                <span class="stat-label">Rooms</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="homeOccupancy">88%</span>
+                <span class="stat-label">Occupancy</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">CCTV & Wi-Fi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Notices Strip -->
+      <section class="notices-ticker-section container">
+        <div class="ticker-label">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Hostel Notices
+        </div>
+        <div class="ticker-scroll" id="homeNoticeTicker">
+          <span>Loading latest notices...</span>
+        </div>
+      </section>
+
+      <!-- Highlights Section -->
+      <section class="features-section container">
+        <h3 class="section-title">Hostel Facilities & Amenities</h3>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="f-icon">🏢</div>
+            <h4>Modern Blocks</h4>
+            <p>Shivaji Boys Wing, Jijau Girls Wing, and Sahyadri PG Block with spacious airy rooms.</p>
+          </div>
+          <div class="feature-box">
+            <div class="f-icon">🍲</div>
+            <h4>Hygienic Mess</h4>
+            <p>Nutritious pure vegetarian breakfast, lunch, snacks, and dinner with daily quality audits.</p>
+          </div>
+          <div class="feature-box">
+            <div class="f-icon">⚡</div>
+            <h4>Uninterrupted Utilities</h4>
+            <p>High-speed Wi-Fi, 24-hr RO drinking water, solar hot water heating, and power backup.</p>
+          </div>
+          <div class="feature-box">
+            <div class="f-icon">🛡️</div>
+            <h4>Safety & Discipline</h4>
+            <p>Biometric night roll-call, CCTV monitoring, resident wardens, and on-call medical assistance.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= VIEW 2: STUDENT LOGIN ================= -->
+    <section id="view-student-login" class="view-section">
+      <div class="auth-container container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <img src="assets/logo.png" alt="AJMVPS Logo" class="auth-logo" width="70" height="70">
+            <h2>Student Resident Login</h2>
+            <p>Enter your assigned <strong>Room Number</strong> &amp; Student ID / Password to access your portal.</p>
+          </div>
+
+          <form id="studentLoginForm" onsubmit="handleStudentLogin(event)" class="auth-form" novalidate>
+            <!-- Room Number Input (Prominently Asked) -->
+            <div class="form-group highlighted-field">
+              <label for="studentRoomNumber">
+                <span class="label-icon">🚪</span>
+                <strong>Hostel Room Number</strong>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/><circle cx="9" cy="12" r="1"/></svg>
+                <input 
+                  type="text" 
+                  id="studentRoomNumber" 
+                  name="roomNumber" 
+                  placeholder="Enter Room No. (e.g. 101, 102, 201)" 
+                  autocomplete="off"
+                  required
+                >
+              </div>
+              <small class="field-hint">e.g., Room 101, 102, 103, 201, 202, 204</small>
+            </div>
+
+            <!-- Student ID or Password -->
+            <div class="form-group">
+              <label for="studentPassword">
+                <span class="label-icon">🔑</span>
+                <strong>Student Roll No / Password</strong>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input 
+                  type="password" 
+                  id="studentPassword" 
+                  name="password" 
+                  placeholder="Enter Roll No or password (e.g. 101 or pass123)" 
+                  required
+                >
+                <button type="button" class="btn-toggle-pass" onclick="togglePassVisibility('studentPassword', this)" title="Show/Hide">
+                  👁️
+                </button>
+              </div>
+              <small class="field-hint">Default demo password: <code>pass123</code> or your Roll No</small>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Login to Student Portal</span>
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Demo Logins for Instant Testing -->
+          <div class="demo-logins-box">
+            <span class="demo-title">⚡ Quick 1-Click Demo Residents:</span>
+            <div class="demo-buttons-list">
+              <button type="button" class="demo-btn" onclick="fillStudentDemo('101', 'STU-101')">
+                <strong>Room 101:</strong> Rohan Patil
+              </button>
+              <button type="button" class="demo-btn" onclick="fillStudentDemo('102', 'STU-102')">
+                <strong>Room 102:</strong> Aditya Deshmukh
+              </button>
+              <button type="button" class="demo-btn" onclick="fillStudentDemo('201', 'STU-201')">
+                <strong>Room 201:</strong> Sneha Shinde (Girls Wing)
+              </button>
+              <button type="button" class="demo-btn" onclick="fillStudentDemo('204', 'STU-204')">
+                <strong>Room 204:</strong> Saurabh Pawar
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-footer">
+            <p>Are you a hostel warden or administrator? <a href="javascript:void(0)" onclick="navigateTo('admin-login')">Switch to Admin Login</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: ADMIN LOGIN ================= -->
+    <section id="view-admin-login" class="view-section">
+      <div class="auth-container container">
+        <div class="auth-card admin-auth-card">
+          <div class="auth-header">
+            <img src="assets/logo.png" alt="AJMVPS Logo" class="auth-logo" width="70" height="70">
+            <div class="role-chip admin-chip">Hostel Administration</div>
+            <h2>Warden &amp; Admin Sign In</h2>
+            <p>Access the control dashboard to <strong>Show All Data</strong>, allocate rooms, and oversee hostel operations.</p>
+          </div>
+
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="adminUsername">
+                <span class="label-icon">👤</span>
+                <strong>Admin Username / Email</strong>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input 
+                  type="text" 
+                  id="adminUsername" 
+                  name="adminUsername" 
+                  placeholder="Enter admin username" 
+                  value="admin"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">
+                <span class="label-icon">🔒</span>
+                <strong>Master Password</strong>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input 
+                  type="password" 
+                  id="adminPassword" 
+                  name="adminPassword" 
+                  placeholder="Enter admin password" 
+                  value="admin123"
+                  required
+                >
+                <button type="button" class="btn-toggle-pass" onclick="togglePassVisibility('adminPassword', this)" title="Show/Hide">
+                  👁️
+                </button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-admin btn-block">
+                <span>Sign In &amp; Show All Data</span>
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="demo-logins-box admin-demo-box">
+            <span class="demo-title">⚡ Pre-filled Admin Credentials:</span>
+            <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+            <button type="button" class="demo-btn full-btn" onclick="fillAdminDemo()">
+              Fill &amp; Auto-Login as Admin
+            </button>
+          </div>
+
+          <div class="auth-footer">
+            <p>Student looking for your room details? <a href="javascript:void(0)" onclick="navigateTo('student-login')">Go to Student Login</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: STUDENT DASHBOARD ================= -->
+    <section id="view-student-dashboard" class="view-section">
+      <div class="dashboard-wrapper container">
+        
+        <!-- Student Hero Banner -->
+        <div class="student-banner-card">
+          <div class="student-banner-profile">
+            <div class="student-avatar-big" id="sProfileAvatar">RP</div>
+            <div class="student-profile-info">
+              <div class="badge-row">
+                <span class="status-pill status-active">Enrolled Resident</span>
+                <span class="block-pill" id="sProfileBlock">Shivaji Boys Wing</span>
+              </div>
+              <h2 id="sProfileName">Rohan Patil</h2>
+              <p class="student-meta-line">
+                Roll No: <span id="sProfileRoll">STU-101</span> • 
+                Course: <span id="sProfileCourse">B.Tech Computer Engg (3rd Year)</span> • 
+                Joined: <span id="sProfileJoinDate">Aug 2024</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Highlighted Room Badge Requested by User -->
+          <div class="student-room-showcase">
+            <span class="room-tag">Assigned Room</span>
+            <div class="room-number-display">
+              <span class="room-symbol">🚪</span>
+              <span class="room-val" id="sProfileRoom">101</span>
+            </div>
+            <div class="bed-detail">
+              Bed: <strong id="sProfileBed">Bed A</strong> (Double Sharing AC)
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Portal Tabs -->
+        <div class="dashboard-nav-tabs">
+          <button type="button" class="dash-tab active" data-tab="s-room" onclick="switchStudentTab('s-room')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            My Room &amp; Roommates
+          </button>
+          <button type="button" class="dash-tab" data-tab="s-fees" onclick="switchStudentTab('s-fees')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Fees &amp; Payments
+          </button>
+          <button type="button" class="dash-tab" data-tab="s-complaints" onclick="switchStudentTab('s-complaints')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Maintenance Complaints
+          </button>
+          <button type="button" class="dash-tab" data-tab="s-leave" onclick="switchStudentTab('s-leave')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Leave / Gate Pass
+          </button>
+          <button type="button" class="dash-tab" data-tab="s-mess" onclick="switchStudentTab('s-mess')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            Mess Menu
+          </button>
+          <button type="button" class="dash-tab" data-tab="s-notices" onclick="switchStudentTab('s-notices')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notice Board
+          </button>
+        </div>
+
+        <!-- TAB 1: Room Details & Roommates -->
+        <div id="tab-s-room" class="tab-pane active">
+          <div class="grid-2col">
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>🚪 Room Information</h3>
+                <span class="badge badge-primary" id="sRoomStatusBadge">Occupied</span>
+              </div>
+              <div class="detail-list">
+                <div class="detail-row">
+                  <span class="d-label">Room Number:</span>
+                  <span class="d-val strong-val" id="sDetailRoomNum">Room 101</span>
+                </div>
+                <div class="detail-row">
+                  <span class="d-label">Hostel Block / Wing:</span>
+                  <span class="d-val" id="sDetailBlock">Shivaji Block (East Wing)</span>
+                </div>
+                <div class="detail-row">
+                  <span class="d-label">Floor:</span>
+                  <span class="d-val" id="sDetailFloor">1st Floor</span>
+                </div>
+                <div class="detail-row">
+                  <span class="d-label">Room Type &amp; Capacity:</span>
+                  <span class="d-val" id="sDetailType">Double Sharing (2 Beds)</span>
+                </div>
+                <div class="detail-row">
+                  <span class="d-label">Air Conditioning:</span>
+                  <span class="d-val" id="sDetailAC">Enabled (Split AC)</span>
+                </div>
+                <div class="detail-row">
+                  <span class="d-label">Inventory Provided:</span>
+                  <span class="d-val">Study Table, Ergonomic Chair, Steel Wardrobe, Mattress, Power Socket</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roommates Card -->
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>👥 Roommates in Room <span id="sRoommatesTitle">101</span></h3>
+                <span class="badge badge-secondary" id="sRoommatesCount">2 Residents</span>
+              </div>
+              <div class="roommates-list" id="sRoommatesList">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Hostel Warden Emergency Contacts -->
+          <div class="content-card mt-4">
+            <h3>📞 Hostel Administration &amp; Emergency Contacts</h3>
+            <div class="emergency-grid">
+              <div class="em-item">
+                <span class="em-icon">👮‍♂️</span>
+                <div>
+                  <strong>Chief Warden Office</strong>
+                  <p>Prof. S. R. Deshmukh • +91 98220 12345</p>
+                </div>
+              </div>
+              <div class="em-item">
+                <span class="em-icon">🚪</span>
+                <div>
+                  <strong>Main Gate Security</strong>
+                  <p>24x7 Post Desk • Ext: 104 / +91 94220 54321</p>
+                </div>
+              </div>
+              <div class="em-item">
+                <span class="em-icon">🏥</span>
+                <div>
+                  <strong>Campus Health Center</strong>
+                  <p>Dr. Kadam (Medical Officer) • Ext: 205</p>
+                </div>
+              </div>
+              <div class="em-item">
+                <span class="em-icon">⚡</span>
+                <div>
+                  <strong>Electrician / Plumber Desk</strong>
+                  <p>Maintenance Supervisor • Ext: 108</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Fees & Payments -->
+        <div id="tab-s-fees" class="tab-pane">
+          <div class="grid-2col">
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>💳 Hostel &amp; Mess Fee Status</h3>
+                <span class="badge" id="sFeeStatusBadge">Pending</span>
+              </div>
+              <div class="fee-summary-box">
+                <div class="fee-stat">
+                  <span class="fee-lbl">Total Annual Fee</span>
+                  <span class="fee-amt" id="sFeeTotal">₹45,000</span>
+                </div>
+                <div class="fee-stat">
+                  <span class="fee-lbl">Amount Paid</span>
+                  <span class="fee-amt text-success" id="sFeePaid">₹30,000</span>
+                </div>
+                <div class="fee-stat">
+                  <span class="fee-lbl">Outstanding Due</span>
+                  <span class="fee-amt text-danger" id="sFeeBalance">₹15,000</span>
+                </div>
+              </div>
+
+              <div class="fee-actions mt-3">
+                <button type="button" class="btn btn-primary" onclick="openPaymentModal()">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  Pay Outstanding Fee Online
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="printFeeReceipt()">
+                  <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Download Latest Receipt
+                </button>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <h3>📜 Payment History &amp; Installments</h3>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Receipt #</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sFeeHistoryTable">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Maintenance Complaints -->
+        <div id="tab-s-complaints" class="tab-pane">
+          <div class="grid-2col">
+            <!-- Submit Complaint Form -->
+            <div class="content-card">
+              <h3>🛠️ Submit Room Maintenance Request</h3>
+              <p class="sub-text">Report plumbing, electrical, Wi-Fi, carpentry, or cleaning issues for Room <span id="sComplaintRoomNum">101</span>.</p>
+              
+              <form id="studentComplaintForm" onsubmit="handleStudentComplaint(event)">
+                <div class="form-group">
+                  <label for="complaintCategory">Issue Category</label>
+                  <select id="complaintCategory" class="form-control" required>
+                    <option value="">-- Select Category --</option>
+                    <option value="Electrical">Electrical (Light, Fan, Switchboard)</option>
+                    <option value="Plumbing">Plumbing (Tap leak, Flush, Hot water)</option>
+                    <option value="Wi-Fi / Internet">Wi-Fi &amp; Internet Connectivity</option>
+                    <option value="Carpentry / Furniture">Carpentry &amp; Furniture (Bed, Door lock, Table)</option>
+                    <option value="Housekeeping">Housekeeping &amp; Washroom Cleaning</option>
+                    <option value="Other">Other Maintenance</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="complaintPriority">Urgency Level</label>
+                  <select id="complaintPriority" class="form-control" required>
+                    <option value="Normal">Normal (Within 24-48 hours)</option>
+                    <option value="Urgent">Urgent (Within 12 hours)</option>
+                    <option value="Emergency">Emergency (Immediate)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="complaintTitle">Short Title / Subject</label>
+                  <input type="text" id="complaintTitle" class="form-control" placeholder="e.g. Ceiling fan making loud noise" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="complaintDesc">Detailed Description</label>
+                  <textarea id="complaintDesc" class="form-control" rows="3" placeholder="Provide details so maintenance staff can bring correct tools..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <span>Submit Ticket to Warden</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Complaint History List -->
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>📋 My Reported Tickets</h3>
+                <span class="badge badge-info" id="sComplaintCount">0 Tickets</span>
+              </div>
+              <div class="complaints-list" id="sComplaintsList">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Leave / Gate Pass -->
+        <div id="tab-s-leave" class="tab-pane">
+          <div class="grid-2col">
+            <!-- Apply Leave Form -->
+            <div class="content-card">
+              <h3>🎫 Apply for Night-Out / Vacation Pass</h3>
+              <p class="sub-text">All leaves require warden approval and SMS intimation to registered guardian.</p>
+
+              <form id="studentLeaveForm" onsubmit="handleStudentLeave(event)">
+                <div class="form-group">
+                  <label for="leaveType">Leave Type</label>
+                  <select id="leaveType" class="form-control" required>
+                    <option value="Night-Out">Night-Out (Local with relative)</option>
+                    <option value="Weekend Home Visit">Weekend Home Visit</option>
+                    <option value="Academic Project / Tour">Academic Project / Tour</option>
+                    <option value="Medical Emergency">Medical Leave</option>
+                    <option value="Semester Break">Semester Vacation</option>
+                  </select>
+                </div>
+
+                <div class="grid-2col-nested">
+                  <div class="form-group">
+                    <label for="leaveFrom">Departure Date &amp; Time</label>
+                    <input type="datetime-local" id="leaveFrom" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="leaveTo">Return Date &amp; Time</label>
+                    <input type="datetime-local" id="leaveTo" class="form-control" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="leaveDestination">Destination Address</label>
+                  <input type="text" id="leaveDestination" class="form-control" placeholder="e.g. Home, Pune / Nashik" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="leaveReason">Reason for Leave</label>
+                  <textarea id="leaveReason" class="form-control" rows="2" placeholder="State reason clearly..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="leaveParentConsent" required>
+                    <span>I confirm my parents/guardian are aware and have approved this leave request.</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <span>Submit Leave Request</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Leave History List -->
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>📜 Leave Applications &amp; Digital Passes</h3>
+                <span class="badge badge-info" id="sLeaveCount">0 Passes</span>
+              </div>
+              <div class="leave-list" id="sLeaveList">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Mess Menu -->
+        <div id="tab-s-mess" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <h3>🍽️ Weekly Mess Schedule &amp; Nutritious Menu</h3>
+              <span class="badge badge-success">Pure Vegetarian &amp; Hygienic</span>
+            </div>
+            <p class="sub-text">Mess Timings: Breakfast: 7:30 - 9:30 AM | Lunch: 12:30 - 2:30 PM | Snacks: 5:00 - 6:30 PM | Dinner: 8:00 - 10:00 PM</p>
+            
+            <div class="mess-grid">
+              <div class="mess-day-card today">
+                <div class="day-badge">Today (Monday)</div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌅 Breakfast</span>
+                  <p>Pohe, Boiled Sprouts, Tea / Milk</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☀️ Lunch</span>
+                  <p>Chapati, Shev Bhaji, Dal Tadka, Jeera Rice, Salad, Pickle</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☕ Snacks</span>
+                  <p>Upma, Chutney, Tea / Coffee</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌙 Dinner</span>
+                  <p>Bhakri, Pithla, Thecha, Varan Bhat, Buttermilk</p>
+                </div>
+              </div>
+
+              <div class="mess-day-card">
+                <div class="day-badge">Tuesday</div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌅 Breakfast</span>
+                  <p>Idli Sambar, Chutney, Tea / Milk</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☀️ Lunch</span>
+                  <p>Chapati, Paneer Masala, Moong Dal, Steamed Rice, Gulab Jamun</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☕ Snacks</span>
+                  <p>Biscuits &amp; Fresh Banana, Tea</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌙 Dinner</span>
+                  <p>Roti, Matki Usal, Kadhi, Khichdi, Papad</p>
+                </div>
+              </div>
+
+              <div class="mess-day-card">
+                <div class="day-badge">Wednesday</div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌅 Breakfast</span>
+                  <p>Misal Pav, Farsan, Cut Onion, Lemon, Tea</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☀️ Lunch</span>
+                  <p>Chapati, Bhindi Masala, Mix Dal, Steamed Rice, Curd</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☕ Snacks</span>
+                  <p>Poha Chivda &amp; Tea</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌙 Dinner</span>
+                  <p>Puri, Chole Masala, Veg Pulao, Raita, Kheer</p>
+                </div>
+              </div>
+
+              <div class="mess-day-card">
+                <div class="day-badge">Sunday (Special Feast)</div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌅 Breakfast</span>
+                  <p>Aloo Paratha with Curd &amp; Pickle, Tea</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☀️ Lunch (Special)</span>
+                  <p>Puran Poli with Katachi Amti / Paneer Butter Masala, Roti, Biryani, Shrikhand</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">☕ Snacks</span>
+                  <p>Samosa with Sweet Chutney, Tea</p>
+                </div>
+                <div class="meal-slot">
+                  <span class="meal-name">🌙 Dinner</span>
+                  <p>Roti, Mixed Veg Kurma, Dal Fry, Jeera Rice, Ice Cream</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: Notices -->
+        <div id="tab-s-notices" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <h3>📢 Official Hostel Notices &amp; Circulars</h3>
+              <span class="badge badge-primary">Published by Rector Office</span>
+            </div>
+            <div class="notices-feed" id="sNoticesFeed">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: ADMIN DASHBOARD (SHOW ALL DATA) ================= -->
+    <section id="view-admin-dashboard" class="view-section">
+      <div class="admin-wrapper container">
+        
+        <!-- Admin Header Toolbar -->
+        <div class="admin-top-bar">
+          <div class="admin-title-area">
+            <div class="badge-row">
+              <span class="role-chip admin-chip">Chief Warden &amp; Admin Panel</span>
+              <span class="date-chip" id="adminCurrentDate">Today</span>
+            </div>
+            <h2>Hostel Management Control Dashboard</h2>
+            <p>Comprehensive supervision, room allocations, student directories, dues, and maintenance tickets.</p>
+          </div>
+          <div class="admin-actions-bar">
+            <button type="button" class="btn btn-success" onclick="openAddStudentModal()">
+              <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              + Admit New Student
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportStudentsCSV()">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV Data
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="printAdminReport()">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print Master Report
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Statistic Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card" onclick="switchAdminTab('a-students')">
+            <div class="kpi-icon-box bg-blue">👨‍🎓</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Registered Students</span>
+              <h3 class="kpi-val" id="kpiTotalStudents">48</h3>
+              <span class="kpi-sub" id="kpiMaleFemaleRatio">32 Boys • 16 Girls</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" onclick="switchAdminTab('a-rooms')">
+            <div class="kpi-icon-box bg-green">🚪</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Hostel Rooms &amp; Beds</span>
+              <h3 class="kpi-val"><span id="kpiOccupiedBeds">48</span> / <span id="kpiTotalBeds">56</span></h3>
+              <span class="kpi-sub text-success"><strong id="kpiVacantBeds">8</strong> Vacant Beds Available</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" onclick="switchAdminTab('a-complaints')">
+            <div class="kpi-icon-box bg-orange">🛠️</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Pending Maintenance</span>
+              <h3 class="kpi-val" id="kpiPendingComplaints">3</h3>
+              <span class="kpi-sub text-warning">Requires Warden Attention</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" onclick="switchAdminTab('a-leave')">
+            <div class="kpi-icon-box bg-purple">📝</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Pending Leave Requests</span>
+              <h3 class="kpi-val" id="kpiPendingLeaves">2</h3>
+              <span class="kpi-sub text-purple">Awaiting Gate Approval</span>
+            </div>
+          </div>
+
+          <div class="kpi-card" onclick="switchAdminTab('a-fees')">
+            <div class="kpi-icon-box bg-amber">💰</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Fee Collection</span>
+              <h3 class="kpi-val" id="kpiTotalCollected">₹18.4 Lakh</h3>
+              <span class="kpi-sub text-danger" id="kpiPendingDues">₹2.6L Outstanding</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Navigation Tabs -->
+        <div class="dashboard-nav-tabs admin-nav-tabs">
+          <button type="button" class="dash-tab active" data-tab="a-students" onclick="switchAdminTab('a-students')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Show All Students Data (<span id="tabCountStudents">0</span>)
+          </button>
+          <button type="button" class="dash-tab" data-tab="a-rooms" onclick="switchAdminTab('a-rooms')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Room Allocation Map (<span id="tabCountRooms">0</span>)
+          </button>
+          <button type="button" class="dash-tab" data-tab="a-complaints" onclick="switchAdminTab('a-complaints')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Complaints Management (<span id="tabCountComplaints">0</span>)
+          </button>
+          <button type="button" class="dash-tab" data-tab="a-leave" onclick="switchAdminTab('a-leave')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Leave Approvals (<span id="tabCountLeaves">0</span>)
+          </button>
+          <button type="button" class="dash-tab" data-tab="a-fees" onclick="switchAdminTab('a-fees')">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Fee Defaulters &amp; Records
+          </button>
+          <button type="button" class="dash-tab" data-tab="a-notices" onclick="switchAdminTab('a-notices')">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Post Notice
+          </button>
+        </div>
+
+        <!-- ================= ADMIN TAB 1: SHOW ALL STUDENTS DATA ================= -->
+        <div id="tab-a-students" class="tab-pane active">
+          <div class="content-card">
+            
+            <!-- Filter & Search Toolbar -->
+            <div class="table-controls-row">
+              <div class="search-input-box">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input 
+                  type="text" 
+                  id="adminSearchInput" 
+                  placeholder="Search student by name, roll no, room no, phone..." 
+                  oninput="handleAdminSearch()"
+                >
+                <button type="button" class="btn-clear-search hidden" id="btnClearSearch" onclick="clearAdminSearch()" title="Clear search">✕</button>
+              </div>
+
+              <div class="filters-group">
+                <!-- Filter by Room Number -->
+                <div class="filter-item">
+                  <label for="filterRoomSelect">Filter Room:</label>
+                  <select id="filterRoomSelect" class="form-control-sm" onchange="applyAdminFilters()">
+                    <option value="">All Rooms</option>
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+
+                <!-- Filter by Block -->
+                <div class="filter-item">
+                  <label for="filterBlockSelect">Block/Wing:</label>
+                  <select id="filterBlockSelect" class="form-control-sm" onchange="applyAdminFilters()">
+                    <option value="">All Wings</option>
+                    <option value="Shivaji Boys Wing">Shivaji Boys Wing</option>
+                    <option value="Jijau Girls Wing">Jijau Girls Wing</option>
+                    <option value="Sahyadri PG Wing">Sahyadri PG Wing</option>
+                  </select>
+                </div>
+
+                <!-- Filter by Fee Status -->
+                <div class="filter-item">
+                  <label for="filterFeeSelect">Fee Status:</label>
+                  <select id="filterFeeSelect" class="form-control-sm" onchange="applyAdminFilters()">
+                    <option value="">All Statuses</option>
+                    <option value="Paid">Fully Paid</option>
+                    <option value="Pending">Pending Due</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetAdminFilters()">Reset Filters</button>
+              </div>
+            </div>
+
+            <!-- Showing results counter -->
+            <div class="results-meta-bar">
+              <span>Showing <strong id="showingStudentsCount">0</strong> resident records</span>
+              <span class="quick-tip">Tip: Click on any student row or "View" button to see complete dossier and room history.</span>
+            </div>
+
+            <!-- The Core "Show All Data" Table -->
+            <div class="table-responsive master-table-wrapper">
+              <table class="data-table master-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th onclick="sortStudentsBy('rollNo')" class="sortable-th">Roll No ⇕</th>
+                    <th onclick="sortStudentsBy('name')" class="sortable-th">Full Name ⇕</th>
+                    <th onclick="sortStudentsBy('roomNumber')" class="sortable-th highlighted-col">Room No ⇕</th>
+                    <th>Bed</th>
+                    <th>Hostel Wing</th>
+                    <th>Course &amp; Year</th>
+                    <th>Student Contact</th>
+                    <th>Parent Contact</th>
+                    <th>Fee Balance</th>
+                    <th>Fee Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStudentsTableBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= ADMIN TAB 2: ROOM ALLOCATION MAP ================= -->
+        <div id="tab-a-rooms" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <div>
+                <h3>🗺️ Hostel Room Matrix &amp; Bed Occupancy Map</h3>
+                <p class="sub-text">Visual occupancy overview. Click any room card to see residents or allocate vacant beds.</p>
+              </div>
+              <div class="room-legend">
+                <span class="legend-item"><span class="legend-color bg-status-full"></span> Full (0 Beds Vacant)</span>
+                <span class="legend-item"><span class="legend-color bg-status-partial"></span> Partial (Vacant Available)</span>
+                <span class="legend-item"><span class="legend-color bg-status-empty"></span> Completely Empty</span>
+              </div>
+            </div>
+
+            <!-- Floor Selector Filter -->
+            <div class="floor-filter-row">
+              <button type="button" class="floor-btn active" data-floor="all" onclick="filterRoomGrid('all')">All Floors</button>
+              <button type="button" class="floor-btn" data-floor="1" onclick="filterRoomGrid('1')">Ground &amp; 1st Floor (Shivaji Boys)</button>
+              <button type="button" class="floor-btn" data-floor="2" onclick="filterRoomGrid('2')">2nd Floor (Jijau Girls Wing)</button>
+              <button type="button" class="floor-btn" data-floor="3" onclick="filterRoomGrid('3')">3rd Floor (Sahyadri PG Wing)</button>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="rooms-grid" id="adminRoomsGrid">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ADMIN TAB 3: COMPLAINTS MANAGEMENT ================= -->
+        <div id="tab-a-complaints" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <h3>🛠️ All Resident Complaints &amp; Maintenance Tickets</h3>
+              <div class="filter-item">
+                <label for="adminComplaintStatusFilter">Filter Status:</label>
+                <select id="adminComplaintStatusFilter" class="form-control-sm" onchange="renderAdminComplaints()">
+                  <option value="">All Tickets</option>
+                  <option value="Pending">Pending Only</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Room No</th>
+                    <th>Student Name</th>
+                    <th>Category</th>
+                    <th>Subject / Details</th>
+                    <th>Priority</th>
+                    <th>Date Filed</th>
+                    <th>Current Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminComplaintsTableBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ADMIN TAB 4: LEAVE APPROVALS ================= -->
+        <div id="tab-a-leave" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <h3>📝 Night-Out &amp; Vacation Leave Approvals</h3>
+              <span class="badge badge-info">Warden Gate Pass Portal</span>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pass ID</th>
+                    <th>Room No</th>
+                    <th>Student Name</th>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Destination &amp; Reason</th>
+                    <th>Guardian Mobile</th>
+                    <th>Status</th>
+                    <th>Warden Decision</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeavesTableBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ADMIN TAB 5: FEE DEFAULTERS ================= -->
+        <div id="tab-a-fees" class="tab-pane">
+          <div class="content-card">
+            <div class="card-title-row">
+              <h3>💰 Fee Dues &amp; Defaulter Students List</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="printDefaultersList()">
+                Print Defaulters Notice
+              </button>
+            </div>
+            <p class="sub-text">Showing students with outstanding hostel and mess balances.</p>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Room No</th>
+                    <th>Wing</th>
+                    <th>Total Fee</th>
+                    <th>Paid</th>
+                    <th>Pending Due</th>
+                    <th>Parent Contact</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFeeDefaultersBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ADMIN TAB 6: NOTICE BROADCAST ================= -->
+        <div id="tab-a-notices" class="tab-pane">
+          <div class="grid-2col">
+            <div class="content-card">
+              <h3>📢 Publish New Notice to All Hostels</h3>
+              <p class="sub-text">Notice will immediately appear on the home ticker and student dashboards.</p>
+
+              <form id="adminPostNoticeForm" onsubmit="handleAdminPostNotice(event)">
+                <div class="form-group">
+                  <label for="noticeTitle">Notice Title / Subject</label>
+                  <input type="text" id="noticeTitle" class="form-control" placeholder="e.g. Mandatory Hostel Inspection this Saturday" required>
+                </div>
+
+                <div class="grid-2col-nested">
+                  <div class="form-group">
+                    <label for="noticeCategory">Category</label>
+                    <select id="noticeCategory" class="form-control" required>
+                      <option value="General">General Announcement</option>
+                      <option value="Mess">Mess &amp; Food Timing</option>
+                      <option value="Discipline">Discipline &amp; Gate Rules</option>
+                      <option value="Holiday">Vacation / Holiday Notice</option>
+                      <option value="Maintenance">Maintenance &amp; Power Shutdown</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="noticePriority">Urgency Priority</label>
+                    <select id="noticePriority" class="form-control" required>
+                      <option value="Normal">Normal</option>
+                      <option value="Important">Important</option>
+                      <option value="High Alert">High Alert / Mandatory</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="noticeBody">Notice Content / Instructions</label>
+                  <textarea id="noticeBody" class="form-control" rows="4" placeholder="Write instructions for residents..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <span>Publish Notice Immediately</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Existing Notices Manager -->
+            <div class="content-card">
+              <div class="card-title-row">
+                <h3>📜 Active Notices</h3>
+                <span class="badge badge-primary" id="adminActiveNoticesCount">0 Active</span>
+              </div>
+              <div class="active-notices-list" id="adminNoticesList">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODALS & DIALOGS ================= -->
+
+  <!-- 1. ADD NEW STUDENT MODAL -->
+  <dialog id="modalAddStudent" class="app-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <img src="assets/logo.png" alt="Logo" width="40" height="40">
+          <div>
+            <h3>Admit &amp; Register New Student</h3>
+            <p>Allocate a room and create hostel record</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalAddStudent')" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="formAddStudent" onsubmit="handleFormAddStudent(event)">
+        <div class="modal-body">
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="newStuName">Full Name *</label>
+              <input type="text" id="newStuName" class="form-control" placeholder="e.g. Pratik Ashok Shinde" required>
+            </div>
+            <div class="form-group">
+              <label for="newStuRoll">Roll / Registration No *</label>
+              <input type="text" id="newStuRoll" class="form-control" placeholder="e.g. STU-205" required>
+            </div>
+          </div>
+
+          <div class="grid-3col-nested">
+            <div class="form-group">
+              <label for="newStuRoom">Hostel Room No *</label>
+              <input type="text" id="newStuRoom" class="form-control" placeholder="e.g. 103, 202" required>
+            </div>
+            <div class="form-group">
+              <label for="newStuBed">Bed Allocation *</label>
+              <select id="newStuBed" class="form-control" required>
+                <option value="Bed A">Bed A</option>
+                <option value="Bed B">Bed B</option>
+                <option value="Bed C">Bed C</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newStuBlock">Wing / Block *</label>
+              <select id="newStuBlock" class="form-control" required>
+                <option value="Shivaji Boys Wing">Shivaji Boys Wing</option>
+                <option value="Jijau Girls Wing">Jijau Girls Wing</option>
+                <option value="Sahyadri PG Wing">Sahyadri PG Wing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="newStuCourse">Course &amp; Specialization *</label>
+              <input type="text" id="newStuCourse" class="form-control" placeholder="e.g. B.Tech Mechanical (2nd Year)" required>
+            </div>
+            <div class="form-group">
+              <label for="newStuGender">Gender *</label>
+              <select id="newStuGender" class="form-control" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="newStuPhone">Student Mobile No *</label>
+              <input type="tel" id="newStuPhone" class="form-control" placeholder="e.g. 98221 23456" required>
+            </div>
+            <div class="form-group">
+              <label for="newStuParentPhone">Parent / Guardian Contact *</label>
+              <input type="tel" id="newStuParentPhone" class="form-control" placeholder="e.g. 94220 98765" required>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="newStuFeePaid">Initial Fee Paid (₹) *</label>
+              <input type="number" id="newStuFeePaid" class="form-control" placeholder="e.g. 30000" min="0" max="60000" value="30000" required>
+            </div>
+            <div class="form-group">
+              <label for="newStuFeeTotal">Total Annual Fee (₹) *</label>
+              <input type="number" id="newStuFeeTotal" class="form-control" value="45000" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalAddStudent')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Admit Student &amp; Assign Room</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 2. EDIT STUDENT MODAL -->
+  <dialog id="modalEditStudent" class="app-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <img src="assets/logo.png" alt="Logo" width="40" height="40">
+          <div>
+            <h3>Edit Student Record</h3>
+            <p>Update room, contacts, or fee data</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalEditStudent')" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="formEditStudent" onsubmit="handleFormEditStudent(event)">
+        <input type="hidden" id="editStuId">
+        <div class="modal-body">
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="editStuName">Full Name *</label>
+              <input type="text" id="editStuName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="editStuRoll">Roll / Reg No *</label>
+              <input type="text" id="editStuRoll" class="form-control" required readonly>
+            </div>
+          </div>
+
+          <div class="grid-3col-nested">
+            <div class="form-group">
+              <label for="editStuRoom">Room No *</label>
+              <input type="text" id="editStuRoom" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="editStuBed">Bed Allocation *</label>
+              <select id="editStuBed" class="form-control" required>
+                <option value="Bed A">Bed A</option>
+                <option value="Bed B">Bed B</option>
+                <option value="Bed C">Bed C</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editStuBlock">Wing / Block *</label>
+              <select id="editStuBlock" class="form-control" required>
+                <option value="Shivaji Boys Wing">Shivaji Boys Wing</option>
+                <option value="Jijau Girls Wing">Jijau Girls Wing</option>
+                <option value="Sahyadri PG Wing">Sahyadri PG Wing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="editStuCourse">Course &amp; Specialization *</label>
+              <input type="text" id="editStuCourse" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="editStuFeeStatus">Fee Status *</label>
+              <select id="editStuFeeStatus" class="form-control" required>
+                <option value="Paid">Fully Paid</option>
+                <option value="Pending">Pending Dues</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="editStuPhone">Student Phone *</label>
+              <input type="tel" id="editStuPhone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="editStuParentPhone">Parent Phone *</label>
+              <input type="tel" id="editStuParentPhone" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="grid-2col-nested">
+            <div class="form-group">
+              <label for="editStuFeePaid">Amount Paid (₹) *</label>
+              <input type="number" id="editStuFeePaid" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="editStuFeeTotal">Total Fee (₹) *</label>
+              <input type="number" id="editStuFeeTotal" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalEditStudent')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 3. VIEW STUDENT FULL DOSSIER MODAL -->
+  <dialog id="modalViewStudent" class="app-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <img src="assets/logo.png" alt="Logo" width="40" height="40">
+          <div>
+            <h3>Resident Student Dossier</h3>
+            <p id="viewDossierSubtitle">Complete Profile &amp; Residency Details</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalViewStudent')" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body" id="viewStudentDossierBody">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalViewStudent')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="printSingleStudentDossier()">Print Dossier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. ONLINE PAYMENT SIMULATOR MODAL -->
+  <dialog id="modalPayment" class="app-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <img src="assets/logo.png" alt="Logo" width="40" height="40">
+          <div>
+            <h3>AJMVPS Hostel Fee Payment</h3>
+            <p>Secure Online Fee Payment Gateway</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalPayment')" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="formPayment" onsubmit="handleProcessPayment(event)">
+        <div class="modal-body">
+          <div class="payment-alert-box">
+            <span>Student: <strong id="payStudentName">Rohan Patil</strong> (Room <span id="payStudentRoom">101</span>)</span>
+            <div class="pay-amount-due">Outstanding: <strong id="payDueAmount">₹15,000</strong></div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="payAmountInput">Payment Amount (₹) *</label>
+            <input type="number" id="payAmountInput" class="form-control font-bold" min="500" value="15000" required>
+          </div>
+
+          <div class="form-group">
+            <label>Select Payment Mode</label>
+            <div class="payment-methods-grid">
+              <label class="pay-method active">
+                <input type="radio" name="payMethod" value="UPI" checked>
+                <span>⚡ UPI / QR (GPay, PhonePe, Paytm)</span>
+              </label>
+              <label class="pay-method">
+                <input type="radio" name="payMethod" value="NetBanking">
+                <span>🏦 Net Banking (SBI, HDFC, ICICI, BoM)</span>
+              </label>
+              <label class="pay-method">
+                <input type="radio" name="payMethod" value="Card">
+                <span>💳 Debit / Credit Card</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalPayment')">Cancel</button>
+          <button type="submit" class="btn btn-success">Confirm &amp; Generate Official Receipt</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 5. DIGITAL GATE PASS VIEW MODAL -->
+  <dialog id="modalGatePass" class="app-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-box">
+          <img src="assets/logo.png" alt="Logo" width="40" height="40">
+          <div>
+            <h3>Official Digital Gate Pass</h3>
+            <p>AJMVPS Hostel Resident Security Clearance</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalGatePass')" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body" id="gatePassModalContent">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modalGatePass')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print Gate Pass</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Hostel Logo" class="footer-logo" width="50" height="50">
+        <div>
+          <h4>Hostel Management System</h4>
+          <p>Central Student Residency Portal</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <span>Emergency Helpline: +91 98220 12345</span>
+        <span>•</span>
+        <span>Email: warden@ajmvps.edu</span>
+        <span>•</span>
+        <span>Office: 0241-2345678</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

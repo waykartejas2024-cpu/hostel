@@ -1,0 +1,21 @@
+{
+  "name": "ajmvps-hostel-management-system",
+  "version": "1.0.0",
+  "description": "Hostel Management System with Student & Admin Login, Room Allocation, and All Data Dashboard - Ahmednagar Jilha Maratha Vidya Prasarak Samaj",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "hostel",
+    "hostel-management",
+    "student-login",
+    "room-number",
+    "admin-dashboard",
+    "ajmvps",
+    "ahmednagar"
+  ],
+  "author": "AJMVPS",
+  "license": "MIT"
+}
