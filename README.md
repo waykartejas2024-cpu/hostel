@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AJMVPS Hostel Management System (वसतिगृह व्यवस्थापन प्रणाली)
 ### अहमदनगर जिल्हा मराठा विद्या प्रसारक समाज, अहमदनगर
 *Motto: "तेजो ऽ सि तेजो मे देहि ।"*
@@ -84,3 +85,6 @@ c:\Users\Lenovo\Desktop\hostel\
 - **Zero-Friction Offline First**: Saves state directly to browser `localStorage` — admitted students, edited records, submitted complaints, and payments remain preserved across reloads.
 - **Role-Based Views**: Seamless switching between Public Landing, Student Portal, and Admin Control Center with top session badge and quick logout.
 - **Export & Print**: Clean printable views for student dossiers, official gate passes with QR simulation, and Excel-compatible CSV export for the entire student directory.
+=======
+# hostel
+>>>>>>> 218af77e5856dd864d715a37b57129e74757e8ce
